@@ -23,7 +23,7 @@ $makananList = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SiMaKAN - Sistem Informasi Makanan Khas Nusantara</title>
     <meta name="description" content="Temukan beragam makanan dan minuman khas Nusantara di SiMaKAN.">
-    <link rel="stylesheet" href="style.css?v=<?= time(); ?>">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -82,13 +82,6 @@ $makananList = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             <span class="arrow">▼</span>
                         </a>
                         <ul class="dropdown-menu">
-                            <li>
-                                <a href="favorit.php">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px; vertical-align: middle;">
-                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                                    </svg>Makanan Favorit
-                                </a>
-                            </li>
                             <li>
                                 <a href="logout_user.php">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px; vertical-align: middle;">
@@ -205,6 +198,16 @@ $makananList = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             </a>
                         `;
                         foodGrid.innerHTML += card;
+                    });
+                    
+                    // Trigger animation on new cards
+                    const cards = foodGrid.querySelectorAll('.food-card');
+                    cards.forEach((card, index) => {
+                        card.style.animation = 'none';
+                        setTimeout(() => {
+                            card.style.animation = `slideInUp 0.5s ease forwards`;
+                            card.style.animationDelay = `${index * 0.05}s`;
+                        }, 10);
                     });
                 })
                 .catch(error => {

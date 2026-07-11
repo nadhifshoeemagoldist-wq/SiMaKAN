@@ -79,6 +79,7 @@ header {
 /* Dropdown Menu Admin */
 .nav-dropdown {
     position: relative;
+    padding: 8px 0;
 }
 
 .btn-admin-dropdown {
@@ -90,7 +91,6 @@ header {
     cursor: pointer;
     padding: 6px 12px;
     border-radius: 4px;
-    transition: var(--transition);
     user-select: none;
 }
 
@@ -100,11 +100,6 @@ header {
 
 .btn-admin-dropdown .arrow {
     font-size: 0.65rem;
-    transition: transform 0.3s ease;
-}
-
-.nav-dropdown:hover .btn-admin-dropdown .arrow {
-    transform: rotate(180deg);
 }
 
 .dropdown-menu {
@@ -121,7 +116,12 @@ header {
     flex-direction: column;
     z-index: 150;
     border: 1px solid var(--border-color);
-    margin-top: 8px;
+    margin-top: -4px;
+    padding-top: 8px;
+}
+
+.nav-dropdown:hover .dropdown-menu {
+    display: flex;
 }
 
 .dropdown-menu li {
@@ -136,20 +136,16 @@ header {
     font-size: 0.9rem;
     font-weight: 500;
     text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
-    opacity: 1 !important;
-    transform: none !important;
+    cursor: pointer;
+    white-space: nowrap;
 }
 
 .dropdown-menu li a:hover {
     background-color: var(--light-bg);
     color: var(--primary-color) !important;
-    transform: none !important;
 }
 
-.nav-dropdown:hover .dropdown-menu {
-    display: flex;
-}
+/* Tombol Login Navbar */
 
 /* Tombol Login Navbar */
 .btn-login-nav {
@@ -283,6 +279,17 @@ header {
 .food-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .food-img {

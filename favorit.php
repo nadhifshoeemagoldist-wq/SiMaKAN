@@ -2,20 +2,20 @@
 session_start();
 require_once 'koneksi.php';
 
-// Check User Token
-if (!isset($_COOKIE['user_token'])) {
-    // If no token, they definitely have no favorites
+// Check User Login
+if (!isset($_SESSION['user_id'])) {
+    // If not logged in, no favorites
     $makananList = [];
 } else {
-    $token = $_COOKIE['user_token'];
+    $user_id = $_SESSION['user_id'];
     
     // Fetch favorite foods
     $query = "SELECT m.* FROM makanan m 
               JOIN favorit f ON m.id = f.id_makanan 
-              WHERE f.user_token = :token 
-              ORDER BY f.tanggal DESC";
+              WHERE f.user_id = :user_id 
+              ORDER BY f.id DESC";
     $stmt = $conn->prepare($query);
-    $stmt->bindParam(':token', $token, PDO::PARAM_STR);
+    $stmt->bindParam(':user_id', $user_id, PDO::PARAM_INT);
     $stmt->execute();
     $makananList = $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
@@ -26,7 +26,7 @@ if (!isset($_COOKIE['user_token'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Makanan Favorit - SiMaKAN</title>
-    <link rel="stylesheet" href="style.css?v=<?= time(); ?>">
+    <link rel="stylesheet" href="style.css?v=2">
     <style>
         .page-header {
             text-align: center;
@@ -98,13 +98,6 @@ if (!isset($_COOKIE['user_token'])) {
                         </a>
                         <ul class="dropdown-menu">
                             <li>
-                                <a href="favorit.php">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px; vertical-align: middle;">
-                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                                    </svg>Makanan Favorit
-                                </a>
-                            </li>
-                            <li>
                                 <a href="logout_user.php">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px; vertical-align: middle;">
                                         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -174,5 +167,6 @@ if (!isset($_COOKIE['user_token'])) {
         </div>
     </footer>
 
+    <script src="assets/js/main.js"></script>
 </body>
 </html>
