@@ -28,20 +28,23 @@ $makananList = $stmt->fetchAll(PDO::FETCH_ASSOC);
             border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
             font-weight: 600 !important;
             font-size: 0.9rem !important;
-            transition: all 0.3s ease !important;
+            transition: background-color 0.2s ease, color 0.2s ease !important;
             text-decoration: none !important;
             display: inline-flex !important;
             align-items: center !important;
             gap: 8px !important;
             line-height: 1 !important;
+            transform: none !important;
+            position: static !important;
         }
 
         .btn-admin:hover,
         .nav-links li a.btn-admin:hover {
             background-color: rgba(255, 255, 255, 0.15) !important;
-            border-color: #FFFFFF !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
             color: #FFFFFF !important;
             opacity: 1 !important;
+            transform: none !important;
         }
     </style>
 </head>

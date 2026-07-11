@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS admin (
 
 -- Insert dummy admin (username: admin, password: password123)
 -- Hash generated using password_hash('password123', PASSWORD_DEFAULT)
-INSERT INTO admin (username, password) VALUES ('admin', '$2y$10$wE/.7.hV1RXY01D.eN14.OnXl8.P4H6hA8Lz.TfQ7/v1ZqP.J96zS');
+INSERT INTO admin (username, password) VALUES ('admin', '$2y$12$2U014ywp0VIRYjWTQEkwjeaXTTcWn2ZV3UtQAzy09dtLog8RGctq.');
 
 CREATE TABLE IF NOT EXISTS makanan (
     id INT AUTO_INCREMENT PRIMARY KEY,
