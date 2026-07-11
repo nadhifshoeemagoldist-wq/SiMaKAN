@@ -16,7 +16,34 @@ $makananList = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <head>
     <meta charset="UTF-8">
     <title>Dashboard Admin - SiMaKAN</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/style.css?v=<?= time(); ?>">
+    <style>
+        /* CSS langsung di dokumen untuk menghindari cache browser */
+        .btn-admin,
+        .nav-links li a.btn-admin {
+            background-color: transparent !important;
+            color: #FFFFFF !important;
+            padding: 8px 16px !important;
+            border-radius: 4px !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
+            font-weight: 600 !important;
+            font-size: 0.9rem !important;
+            transition: all 0.3s ease !important;
+            text-decoration: none !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            line-height: 1 !important;
+        }
+
+        .btn-admin:hover,
+        .nav-links li a.btn-admin:hover {
+            background-color: rgba(255, 255, 255, 0.15) !important;
+            border-color: #FFFFFF !important;
+            color: #FFFFFF !important;
+            opacity: 1 !important;
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -26,7 +53,16 @@ $makananList = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
             <ul class="nav-links">
                 <li><a href="../index.php" target="_blank">Lihat Website</a></li>
-                <li><a href="logout.php" class="btn-admin">Logout</a></li>
+                <li>
+                    <a href="logout.php" class="btn-admin">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Logout
+                    </a>
+                </li>
             </ul>
         </div>
     </header>
