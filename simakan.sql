@@ -74,11 +74,20 @@ INSERT INTO komentar (id_makanan, nama_user, isi_komentar) VALUES
 (12, 'Putri', 'Ayam betutu pedasnya nendang! Proses masaknya memang lama tapi sepadan banget sama rasanya.'),
 (13, 'Reza', 'Ayam taliwang kalau dibakar pakai arang batok kelapa aromanya jadi jauh lebih keluar.');
 
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nama VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    tanggal_daftar DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE IF NOT EXISTS favorit (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    user_token VARCHAR(255) NOT NULL,
+    user_id INT NOT NULL,
     id_makanan INT NOT NULL,
     tanggal DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (id_makanan) REFERENCES makanan(id) ON DELETE CASCADE,
-    UNIQUE KEY (user_token, id_makanan)
+    UNIQUE KEY (user_id, id_makanan)
 );

@@ -1,46 +1,54 @@
 <?php
+session_start();
 require_once 'koneksi.php';
 
 header('Content-Type: application/json');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $id_makanan = $_POST['id_makanan'] ?? '';
-    $user_token = $_POST['user_token'] ?? '';
+    // Wajib login sebagai user
+    if (!isset($_SESSION['user_id'])) {
+        echo json_encode(['status' => 'error', 'message' => 'Anda harus login untuk menggunakan fitur favorit']);
+        exit;
+    }
 
-    if (!empty($id_makanan) && !empty($user_token)) {
-        // Check if already favorited
-        $query = "SELECT id FROM favorit WHERE user_token = :token AND id_makanan = :id";
-        $stmt = $conn->prepare($query);
-        $stmt->bindParam(':token', $user_token, PDO::PARAM_STR);
-        $stmt->bindParam(':id', $id_makanan, PDO::PARAM_INT);
-        $stmt->execute();
-        
-        if ($stmt->rowCount() > 0) {
-            // Already favorited, so remove it (Toggle)
-            $delQuery = "DELETE FROM favorit WHERE user_token = :token AND id_makanan = :id";
-            $delStmt = $conn->prepare($delQuery);
-            $delStmt->bindParam(':token', $user_token, PDO::PARAM_STR);
-            $delStmt->bindParam(':id', $id_makanan, PDO::PARAM_INT);
-            if ($delStmt->execute()) {
-                echo json_encode(['status' => 'success', 'action' => 'removed']);
-            } else {
-                echo json_encode(['status' => 'error', 'message' => 'Gagal menghapus favorit']);
-            }
+    $user_id    = $_SESSION['user_id'];
+    $id_makanan = intval($_POST['id_makanan'] ?? 0);
+
+    if ($id_makanan <= 0) {
+        echo json_encode(['status' => 'error', 'message' => 'ID makanan tidak valid']);
+        exit;
+    }
+
+    // Cek apakah sudah difavoritkan
+    $query = "SELECT id FROM favorit WHERE user_id = :uid AND id_makanan = :id";
+    $stmt  = $conn->prepare($query);
+    $stmt->bindParam(':uid', $user_id, PDO::PARAM_INT);
+    $stmt->bindParam(':id',  $id_makanan, PDO::PARAM_INT);
+    $stmt->execute();
+
+    if ($stmt->rowCount() > 0) {
+        // Sudah ada → hapus (toggle off)
+        $del = $conn->prepare("DELETE FROM favorit WHERE user_id = :uid AND id_makanan = :id");
+        $del->bindParam(':uid', $user_id, PDO::PARAM_INT);
+        $del->bindParam(':id',  $id_makanan, PDO::PARAM_INT);
+        if ($del->execute()) {
+            echo json_encode(['status' => 'success', 'action' => 'removed']);
         } else {
-            // Add to favorites
-            $insQuery = "INSERT INTO favorit (user_token, id_makanan) VALUES (:token, :id)";
-            $insStmt = $conn->prepare($insQuery);
-            $insStmt->bindParam(':token', $user_token, PDO::PARAM_STR);
-            $insStmt->bindParam(':id', $id_makanan, PDO::PARAM_INT);
-            if ($insStmt->execute()) {
-                echo json_encode(['status' => 'success', 'action' => 'added']);
-            } else {
-                echo json_encode(['status' => 'error', 'message' => 'Gagal menambahkan favorit']);
-            }
+            echo json_encode(['status' => 'error', 'message' => 'Gagal menghapus favorit']);
         }
     } else {
-        echo json_encode(['status' => 'error', 'message' => 'Data tidak valid']);
+        // Belum ada → tambah
+        $ins = $conn->prepare("INSERT INTO favorit (user_id, id_makanan) VALUES (:uid, :id)");
+        $ins->bindParam(':uid', $user_id, PDO::PARAM_INT);
+        $ins->bindParam(':id',  $id_makanan, PDO::PARAM_INT);
+        if ($ins->execute()) {
+            echo json_encode(['status' => 'success', 'action' => 'added']);
+        } else {
+            echo json_encode(['status' => 'error', 'message' => 'Gagal menambahkan favorit']);
+        }
     }
     exit;
 }
+
+echo json_encode(['status' => 'error', 'message' => 'Method tidak valid']);
 ?>
